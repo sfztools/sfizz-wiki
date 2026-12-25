@@ -2,7 +2,7 @@ INHERIT: docs/common/config.yml
 
 site_description: "sfizz wiki"
 site_name: "sfizz-wiki"
-site_url: "https://sfz.tools/sfizz-wiki"
+site_url: "https://sfztools.github.io/sfizz-wiki"
 
 #copyright: "Copyright &copy; 2019-2023 SFZTools Organization"
 
@@ -28,11 +28,11 @@ extra:
     name: "sfizz on Discord"
 
   - icon: "fontawesome/solid/at"
-    link: "https://sfz.tools/sfizz-wiki/contacts"
+    link: "https://sfztools.github.io/sfizz-wiki/contacts/"
     name: "EMail"
 
   - icon: "fontawesome/solid/rss"
-    link: "https://sfz.tools/atom.xml"
+    link: "https://sfztools.github.io/atom.xml"
     name: "News Atom Feed"
 
 nav:
