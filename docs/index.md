@@ -4,7 +4,6 @@ Welcome to the sfizz wiki!
 
 - [Filters](Filters)
 - [Resampling](Resampling)
-- [OBS builds](OBS-builds)
 - [Rolling out new versions](Rolling-out-new-versions)
 - [To deprecate on next API ABI break](To-deprecate-on-next-API-ABI-break)
 
