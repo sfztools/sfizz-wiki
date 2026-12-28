@@ -47,7 +47,6 @@ nav:
 - Developer notes:
   - "Filters.md"
   - "Resampling.md"
-  - "OBS-builds.md"
   - "Rolling-out-new-versions.md"
   - "To-deprecate-on-next-API-ABI-break.md"
 - Analysis:
