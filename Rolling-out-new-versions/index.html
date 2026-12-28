@@ -1028,37 +1028,40 @@
 
   <h1>Rolling out new versions</h1>
 
-<p>This assumes you have a clean clone of the Github repository.</p>
-<p>The process is as follows:</p>
+<p>The releases of <a href="https://github.com/sfztools/sfizz/">sfizz</a> and <a href="https://github.com/sfztools/sfizz-plugins/">sfizz-plugins</a> are tags of their <code>main</code> branch.
+Pushing a tag is enough: the CI builds the packages and publishes the release.</p>
+<p>The process is as follows, in a clean clone of the repository:</p>
 <ol>
-<li>Update the versions where they need to be. This can include<ul>
-<li>The CMake version numbers in <code>./CMakeLists.txt</code></li>
-<li>The LV2 version number in <code>./cmake/LV2Config.cmake</code> if there was changes
-  to the LV2 ports and addition/removal of options that affect the ABI of the plugin
-  (not the library!)</li>
-<li>The VST version number if there was changes to the internal VST state format</li>
-<li>Check for missing or wrong <code>@since</code> version numbers in Doxygen comments.
-  It's possible to use e.g. <code>git diff x.y.z HEAD -- src/sfizz.hpp</code>
+<li>Update the versions with a pull request, where they need to be. This can include<ul>
+<li>The CMake version number in <code>./CMakeLists.txt</code>. The CI refuses to publish
+  a tag which doesn't match it.</li>
+<li>The LV2 version numbers in <code>./plugins/lv2/CMakeLists.txt</code> of sfizz-plugins,
+  if there were changes to the LV2 ports or to options that affect the ABI
+  of the plugin (not the library!)</li>
+<li>The commit of the library in <code>./cmake/SfizzPluginsDeps.cmake</code> of sfizz-plugins</li>
+<li>The title of the "Unreleased" section in <code>./CHANGELOG.md</code></li>
+<li>Check for missing or wrong <code>@since</code> version numbers in the Doxygen comments
+  of the library. It's possible to use e.g. <code>git diff x.y.z HEAD -- src/sfizz.h</code>
   to compare the public API files.</li>
 </ul>
 </li>
-<li>Merge develop in master and tag; use the version number as a tag message
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>git<span class="w"> </span>checkout<span class="w"> </span>master
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>git<span class="w"> </span>merge<span class="w"> </span>develop
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>git<span class="w"> </span>tag<span class="w"> </span>-a<span class="w"> </span>x.y.z
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>master
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>x.y.z
+<li>Once it is merged, tag <code>main</code>; use the version number as a tag message
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>git<span class="w"> </span>checkout<span class="w"> </span>main
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>git<span class="w"> </span>pull
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>git<span class="w"> </span>tag<span class="w"> </span>-a<span class="w"> </span>x.y.z<span class="w"> </span>-m<span class="w"> </span>x.y.z
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>x.y.z
 </code></pre></div></li>
-<li>Let CI run</li>
-<li>In case of deployment problems, correct things that need to be.
-   If there are new changes, remerge master in develop
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>git<span class="w"> </span>checkout<span class="w"> </span>develop
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>git<span class="w"> </span>merge<span class="w"> </span>master
-</code></pre></div></li>
-<li>Update and commit the next release version on develop (see 2)</li>
-<li>Once tag/release is made, increment the library version to distinguish
-   this new stable/release with future development builds.</li>
+<li>Let CI run. It checks that the tag is on <code>main</code>, builds and tests everything,
+   then publishes the release.</li>
+<li>In case of deployment problems, correct things that need to be on <code>main</code>.
+   The releases of sfizz can't be changed once they are published, and the name of
+   their tag can't be used again: use a new version number.</li>
+<li>Once the release is made, increment the version number to distinguish
+   this new release from the future development builds.</li>
 </ol>
+<p>To try the process before a release, use a tag with a suffix such as <code>x.y.z-rc1</code>.
+It publishes a prerelease. The version in <code>./CMakeLists.txt</code> stays <code>x.y.z</code>.</p>
+<p>Release the library first if the plugins need its new version.</p>
 <p>from <a href="http://lv2plug.in/ns/lv2core#microVersion">LV2 documentation</a>:</p>
 <blockquote>
 <p>if a change is made in the development version in source control,
