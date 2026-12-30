@@ -1,20 +1,8 @@
-Welcome to the sfizz wiki!
+# The sfizz wiki has moved
 
-## Developer notes
+Its pages are now in the [repository of sfizz](https://github.com/sfztools/sfizz):
 
-- [Filters](Filters)
-- [Resampling](Resampling)
-- [Rolling out new versions](Rolling-out-new-versions)
-- [To deprecate on next API ABI break](To-deprecate-on-next-API-ABI-break)
+- [Developer notes](https://github.com/sfztools/sfizz/tree/main/docs), on curves, effects, filters and resampling
+- [Releasing](https://github.com/sfztools/sfizz/blob/main/RELEASING.md)
 
-## Analysis
-
-- [Effect routing](Effect-routing)
-- [Effects](Effects)
-- [Curves](Curves)
-- [EQ and filters](EQ-and-filters)
-
-## Other
-
-- [Ideas for longer term](Ideas-for-longer-term)
-- [UI themes](UI-themes)
+The documentation of sfizz for its users is on [our website](https://sfztools.github.io/sfizz/).

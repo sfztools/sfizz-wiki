@@ -1,5 +1,8 @@
 # sfizz wiki
 
+The pages of the wiki are now in the `docs` folder of [sfizz](https://github.com/sfztools/sfizz/tree/main/docs).
+This site only has a page which links there.
+
 Built with [MKDocs][1] using [Material theme][2].
 
 ## Installation

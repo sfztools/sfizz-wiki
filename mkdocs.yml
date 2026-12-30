@@ -28,7 +28,7 @@ extra:
     name: "sfizz on Discord"
 
   - icon: "fontawesome/solid/at"
-    link: "https://sfztools.github.io/sfizz-wiki/contacts/"
+    link: "https://sfztools.github.io/contacts/"
     name: "EMail"
 
   - icon: "fontawesome/solid/rss"
@@ -43,17 +43,3 @@ nav:
   - "LinuxAudio": "https://linuxaudio.org/"
   - "LinuxMAO": "https://linuxmao.org/"
 - "index.md"
-- "contacts.md"
-- Developer notes:
-  - "Filters.md"
-  - "Resampling.md"
-  - "Rolling-out-new-versions.md"
-  - "To-deprecate-on-next-API-ABI-break.md"
-- Analysis:
-  - "Effect-routing.md"
-  - "Effects.md"
-  - "Curves.md"
-  - "EQ-and-filters.md"
-- Project Perspective / WIP:
-  - "Ideas-for-longer-term.md"
-  - "UI-themes.md"
